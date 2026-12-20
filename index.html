@@ -40,6 +40,7 @@
                 <h1 class="skyjo-title">SKYJO SCORE</h1>
                 <p class="skyjo-subtitle">Calculateur de résultats</p>
             </header>
+            <button id="skyjo-archives-open" type="button" class="skyjo-btn skyjo-btn-ghost">Historique &amp; Statistiques</button>
             <div class="skyjo-top-actions hidden" id="skyjo-top-actions" aria-hidden="true" inert>
                 <button id="newgame-top-btn" type="button" class="skyjo-btn skyjo-btn-ghost skyjo-btn-sm">
                     Nouvelle partie
@@ -134,6 +135,9 @@
                     <button id="details-btn" type="button" class="skyjo-btn skyjo-btn-ghost">
                         Détails
                     </button>
+                    <button id="skyjo-archives-winner" type="button" class="skyjo-btn skyjo-btn-ghost">
+                        Historique &amp; Statistiques
+                    </button>
                 </div>
             </div>
         </div>
@@ -184,6 +188,12 @@
                 <div id="detailed-history" class="mt-4"></div>
             </div>
         </div>
+        <div id="skyjo-archives-modal" class="skyjo-overlay hidden" aria-hidden="true" inert>
+            <section class="skyjo-modal skyjo-modal-wide skyjo-archives-modal" role="dialog" aria-modal="true" aria-labelledby="skyjo-archives-title">
+                <div class="skyjo-modal-top"><h2 id="skyjo-archives-title">Historique &amp; Statistiques</h2><button id="skyjo-archives-close" type="button" class="skyjo-btn skyjo-btn-ghost">Fermer</button></div>
+                <div id="skyjo-archives-content" class="skyjo-archives-content"></div>
+            </section>
+        </div>
         <div id="skyjo-toast" class="skyjo-toast hidden" role="status" aria-live="polite">
             <div class="skyjo-toast-inner">
                 <div id="skyjo-toast-title" class="skyjo-toast-title">Info</div>
@@ -195,6 +205,9 @@
     </div>
 
 <script src="./js/skyjo.js" defer></script>
+<script src="./js/charts.js" defer></script>
+<script src="./js/statistics.js" defer></script>
+<script src="./js/archives.js" defer></script>
 <script src="./js/pwa.js" defer></script>
 </body>
 </html>

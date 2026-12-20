@@ -1,7 +1,7 @@
 "use strict";
 
 const CACHE_PREFIX = `skyjo-score:${self.registration.scope}:`;
-const CACHE_NAME = CACHE_PREFIX + "v1";
+const CACHE_NAME = CACHE_PREFIX + "v7";
 const INDEX = new URL("./index.html", self.registration.scope).href;
 
 const ASSETS = [
@@ -19,7 +19,11 @@ const ASSETS = [
     "./css/_history.css",
     "./css/_modals.css",
     "./css/_toast.css",
+    "./css/_archives.css",
     "./js/skyjo.js",
+    "./js/archives.js",
+    "./js/statistics.js",
+    "./js/charts.js",
     "./js/pwa.js",
     "./assets/faviconSV2.png",
     "./assets/icons/logoSkyjo-192x192.png",

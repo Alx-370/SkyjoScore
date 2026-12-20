@@ -500,6 +500,13 @@ body.skyjo-lock{
     grid-template-columns: 1fr;
     gap: 12px;
 }
+.skyjo-modal-endgame {
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+}
+.skyjo-modal-endgame #skyjo-archives-winner {
+    grid-column: 1 / -1;
+}
 @media (min-width: 520px){
     .skyjo-modal-actions{ grid-template-columns: 1fr 1fr; }
 }
