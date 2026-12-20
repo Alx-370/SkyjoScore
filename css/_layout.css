@@ -1,0 +1,78 @@
+.skyjo-bg{
+    min-height:100vh;
+    background:
+            radial-gradient(1200px 500px at 15% 10%, rgba(0,202,255,0.20), transparent 60%),
+            radial-gradient(900px 520px at 85% 20%, rgba(247,127,0,0.20), transparent 60%),
+            radial-gradient(800px 520px at 55% 85%, rgba(122,209,203,0.18), transparent 60%),
+            linear-gradient(180deg, var(--bg0), var(--bg1) 55%, var(--bg2));
+    position:relative;
+    overflow:hidden;
+}
+
+.skyjo-grain{
+    pointer-events:none;
+    position:absolute; inset:-40%;
+    opacity:.10;
+    background-image:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    transform: rotate(8deg);
+}
+
+.skyjo-shell{
+    width:100%;
+    max-width:1100px;
+    margin:0 auto;
+    padding: 28px 16px 84px;
+    position:relative;
+    z-index:1;
+}
+
+.skyjo-header{
+    text-align:center;
+    padding: 18px 0 18px;
+}
+
+.skyjo-title{
+    margin:0;
+    font-family:"Cinzel", serif;
+    font-size: clamp(36px, 6vw, 60px);
+    letter-spacing: 0.05em;
+    color:#fff;
+    text-shadow: 0 14px 40px rgba(0,0,0,0.65), 0 0 14px rgba(0,202,255,0.22);
+}
+
+.skyjo-subtitle{
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-weight:600;
+}
+
+.skyjo-grid{
+    display: grid;
+    gap: 18px;
+    margin-top: 18px;
+    width: 100%;
+    justify-items: center;
+}
+
+.skyjo-col{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    gap: 18px;
+}
+
+.skyjo-shell{
+    max-width: var(--skyjo-shell-max);
+}
+
+.skyjo-grid{
+    width: 100%;
+    justify-items: center;
+}
+
+.skyjo-grid.skyjo-grid-single .skyjo-card{
+    width: 100%;
+    max-width: var(--skyjo-card-max);
+    margin: 0 auto;
+}

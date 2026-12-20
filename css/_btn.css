@@ -1,0 +1,16 @@
+.skyjo-top-actions{
+    width: 100%;
+    max-width: var(--skyjo-card-max);
+    margin: 6px auto 14px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.skyjo-btn-sm{
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 900;
+    box-shadow: none;
+}
+

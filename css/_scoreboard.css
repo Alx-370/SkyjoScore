@@ -1,0 +1,47 @@
+.skyjo-scoreboard{
+    list-style:none;
+    padding:0;
+    margin:0;
+    display:flex;
+    flex-direction:column;
+    gap: 12px;
+}
+
+.skyjo-score-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+}
+
+.skyjo-rank{
+    font-weight: 950;
+    color: rgba(255,255,255,0.80);
+}
+
+.skyjo-name{
+    flex: 1;
+    font-weight: 900;
+    color: rgba(255,255,255,0.92);
+}
+
+.skyjo-score-badge{
+    display:inline-flex;
+    min-width: 54px;
+    justify-content:center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(0,202,255,0.18);
+    border: 1px solid rgba(0,202,255,0.28);
+    color: rgba(255,255,255,0.92);
+    font-weight: 950;
+}
+
+.is-leader .skyjo-score-badge{
+    background: rgba(255, 200, 80, 0.22);
+    border-color: rgba(255, 200, 80, 0.32);
+}

@@ -1,0 +1,168 @@
+.skyjo-card{
+    width:100%;
+    border-radius: 18px;
+    padding: 18px;
+    background: linear-gradient(180deg, var(--glass2), var(--glass));
+    border: 1px solid var(--stroke);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+}
+
+.skyjo-card-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.skyjo-h2{
+    margin:0;
+    font-size: 1.1rem;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    color: #fff;
+}
+
+.skyjo-pill{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: .85rem;
+    color: rgba(255,255,255,0.90);
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.18);
+}
+
+.skyjo-row{
+    display:flex;
+    flex-direction:column;
+    gap: 10px;
+}
+@media (min-width: 520px){
+    .skyjo-row{ flex-direction:row; }
+}
+
+.skyjo-input{
+    width:100%;
+    padding: 12px 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.92);
+    color: #061b1f;
+    font-weight: 750;
+    outline: none;
+}
+.skyjo-input::placeholder{ color: rgba(6,27,31,0.55); font-style: italic; }
+.skyjo-input:focus{
+    box-shadow: 0 0 0 4px rgba(0,202,255,0.20);
+    border-color: rgba(0,202,255,0.35);
+}
+
+.skyjo-btn{
+    border:0;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-weight: 900;
+    color: #fff;
+    cursor:pointer;
+    box-shadow: 0 14px 30px rgba(0,0,0,0.30);
+    transition: transform .08s ease, filter .18s ease, opacity .15s ease, background-position .35s ease;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap: 8px;
+    user-select:none;
+}
+.skyjo-btn:active{ transform: translateY(1px); }
+.skyjo-btn:hover{ filter: brightness(1.03); }
+.skyjo-btn:disabled{ opacity:.55; cursor:not-allowed; }
+
+.skyjo-btn-primary{
+    background: linear-gradient(
+            180deg,
+            rgba(214, 120, 40, 0.92),
+            rgba(178, 88, 28, 0.92)
+    );
+}
+
+
+.skyjo-btn-accent{
+    background: linear-gradient(
+            90deg,
+            rgba(214, 110, 92, 0.92) 0%,
+            rgba(204, 140, 72, 0.92) 55%,
+            rgba(224, 186, 110, 0.92) 100%
+    );
+    background-size: 120% 100%;
+}
+
+.skyjo-btn-accent{
+    animation: skyjoAccentShift 8s ease-in-out infinite;
+}
+
+@keyframes skyjoAccentShift{
+    0%   { background-position: 0 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0 50%; }
+}
+
+
+.skyjo-btn-accent:hover{ background-position: 100% 0; }
+
+.skyjo-btn-ghost{
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.20);
+    box-shadow:none;
+}
+
+.skyjo-btn-danger{
+    background: linear-gradient(180deg, rgba(214,40,40,0.95), rgba(150,20,20,0.95));
+}
+
+.skyjo-help{
+    margin: 10px 0 0;
+    font-size: .9rem;
+    color: rgba(255,255,255,0.68);
+    text-align: center;
+}
+
+.skyjo-setup-footer,
+.skyjo-card-footer{
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.10);
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap: 12px;
+}
+.skyjo-setup-footer .skyjo-help,
+.skyjo-card-footer .skyjo-help{
+    margin:0;
+    text-align:left;
+    max-width: 65%;
+}
+.skyjo-start-right{ white-space:nowrap; min-width:150px; }
+.skyjo-action-right{ white-space:nowrap; min-width:170px; }
+
+@media (max-width: 440px){
+    .skyjo-setup-footer,
+    .skyjo-card-footer{
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .skyjo-setup-footer .skyjo-help,
+    .skyjo-card-footer .skyjo-help{
+        max-width:100%;
+        text-align:center;
+    }
+    .skyjo-start-right,
+    .skyjo-action-right{
+        width:100%;
+        min-width:0;
+    }
+}

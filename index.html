@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Skyjo Score</title>
+    <meta name="description" content="Skyjo Score est un outil en ligne pour compter les points du jeu de société Skyjo. Simple, rapide et pensé pour les joueurs et fans du jeu." />
+
+
+    <meta name="theme-color" content="#06070a" />
+
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/png" href="./assets/faviconSV2.png" />
+    <link rel="apple-touch-icon" href="./assets/icons/logoSkyjo-192x192.png" />
+
+    <link rel="preload" href="./assets/fonts/cinzel/Cinzel-Regular.woff2" as="font" type="font/woff2" crossorigin/>
+
+    <meta property="og:site_name" content="Skyjo Score" />
+    <meta property="og:title" content="Skyjo Score" />
+    <meta property="og:description" content="Skyjo Score est un outil en ligne pour compter les points du jeu de société Skyjo. Simple, rapide et pensé pour les joueurs et fans du jeu." />
+    <meta property="og:type" content="website" />
+
+    <meta property="og:image" content="./assets/icons/logoSkyjo.jpg" />
+    <meta property="og:locale" content="fr_FR" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Skyjo Score" />
+    <meta name="twitter:description" content="Skyjo Score est un outil en ligne pour compter les points du jeu de société Skyjo. Simple, rapide et pensé pour les joueurs et fans du jeu." />
+    <meta name="twitter:image" content="./assets/icons/logoSkyjo.jpg" />
+    <link rel="stylesheet" href="./css/skyjo.css" />
+</head>
+
+<body>
+    <div class="skyjo-bg">
+        <div class="skyjo-grain" aria-hidden="true"></div>
+
+        <main class="skyjo-shell">
+            <header class="skyjo-header">
+                <h1 class="skyjo-title">SKYJO SCORE</h1>
+                <p class="skyjo-subtitle">Calculateur de résultats</p>
+            </header>
+            <div class="skyjo-top-actions hidden" id="skyjo-top-actions" aria-hidden="true" inert>
+                <button id="newgame-top-btn" type="button" class="skyjo-btn skyjo-btn-ghost skyjo-btn-sm">
+                    Nouvelle partie
+                </button>
+            </div>
+            <section class="skyjo-grid">
+                <div id="setup-screen" class="skyjo-col">
+                    <section class="skyjo-card">
+                        <div class="skyjo-card-head">
+                            <h2 class="skyjo-h2">Joueurs</h2>
+                            <span class="skyjo-pill" id="players-count">0</span>
+                        </div>
+
+                        <div class="skyjo-row">
+                            <label class="sr-only" for="player-name">Nom du joueur</label>
+                            <input id="player-name" type="text" placeholder="Nom du joueur" class="skyjo-input" autocomplete="off" />
+                            <button id="add-player-btn" type="button" class="skyjo-btn skyjo-btn-primary">Ajouter</button>
+                        </div>
+
+                        <ul id="player-list" class="skyjo-list mt-3"></ul>
+
+                        <div class="skyjo-setup-footer">
+                            <p class="skyjo-help">Ajoute les joueurs, puis lance la partie.</p>
+                            <button id="start-game-btn" type="button" class="skyjo-btn skyjo-btn-accent skyjo-start-right">Commencer</button>
+                        </div>
+                    </section>
+                </div>
+                <div id="game-screen" class="skyjo-col skyjo-hidden">
+                    <section class="skyjo-card">
+                        <div class="skyjo-card-head">
+                            <h2 class="skyjo-h2">Manche</h2>
+                            <span class="skyjo-pill" id="round-count">0</span>
+                        </div>
+
+                        <div id="score-form" class="skyjo-stack"></div>
+
+                        <div class="skyjo-card-footer">
+                            <p class="skyjo-help">Renseigne les scores, puis valide la manche.</p>
+                            <button id="submit-scores-btn" type="button" class="skyjo-btn skyjo-btn-accent skyjo-action-right">
+                                Valider la manche
+                            </button>
+                        </div>
+                    </section>
+
+                    <section class="skyjo-card">
+                        <div class="skyjo-card-head"><h2 class="skyjo-h2">Scoreboard</h2></div>
+                        <ul id="scoreboard" class="skyjo-scoreboard mt-3"></ul>
+                    </section>
+
+                    <section class="skyjo-card">
+                        <div class="skyjo-card-head"><h2 class="skyjo-h2">Historique</h2></div>
+                        <div id="round-history" class="skyjo-history mt-3"></div>
+                    </section>
+                </div>
+            </section>
+        </main>
+
+        <div id="winner-popup" class="skyjo-overlay hidden" aria-hidden="true" inert>
+            <div class="skyjo-modal skyjo-modal-endgame" role="dialog" aria-modal="true" aria-labelledby="winner-title">
+
+                <canvas id="confetti-canvas" class="skyjo-confetti" aria-hidden="true"></canvas>
+
+                <div class="skyjo-trophy-wrap" aria-hidden="true">
+                    <div class="skyjo-trophy">
+                        <svg viewBox="0 0 64 64" aria-hidden="true">
+                            <path d="M18 8h28v6h10v6c0 9-7 16-16 16h-2a14 14 0 0 1-6 6v6h8v6H24v-6h8v-6a14 14 0 0 1-6-6h-2C15 36 8 29 8 20v-6h10V8Zm-2 12v-2h-2v2c0 5 3 9 8 10-2-3-4-6-4-10Zm34 0c0 4-2 7-4 10 5-1 8-5 8-10v-2h-4v2Z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="skyjo-modal-title" id="winner-title">Fin de partie</div>
+
+                <p class="skyjo-modal-line">
+                    🎉 Gagnant : <span class="winner-glow" id="winner-name"></span>
+                    <span class="skyjo-score-badge" id="winner-score"></span>
+                </p>
+
+                <p class="skyjo-modal-line">
+                    💀 Perdant : <span class="loser-glow" id="loser-name"></span>
+                    <span class="skyjo-score-badge skyjo-score-badge-warn" id="loser-score"></span>
+                </p>
+
+                <div class="skyjo-scorechart" id="scorechart" aria-label="Résumé des scores finaux"></div>
+
+                <div class="skyjo-modal-actions">
+                    <button id="restart-btn-popup" type="button" class="skyjo-btn skyjo-btn-primary">
+                        Recommencer (mêmes joueurs)
+                    </button>
+                    <button id="newgame-btn-popup" type="button" class="skyjo-btn skyjo-btn-danger">
+                        Nouvelle partie
+                    </button>
+                    <button id="details-btn" type="button" class="skyjo-btn skyjo-btn-ghost">
+                        Détails
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="confirm-newgame-modal" class="skyjo-overlay hidden" aria-hidden="true" inert>
+            <div
+                    class="skyjo-modal skyjo-modal-confirm"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="confirm-newgame-title"
+                    aria-describedby="confirm-newgame-desc"
+            >
+                <div class="skyjo-confirm-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path
+                                fill="currentColor"
+                                d="M12 2a10 10 0 1 0 .001 20.001A10 10 0 0 0 12 2Zm0 15.8a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Zm1.4-3.56c-.66.42-.8.68-.8 1.56v.4h-1.6v-.6c0-1.36.44-1.98 1.5-2.64.74-.46 1.1-.84 1.1-1.5 0-.84-.66-1.4-1.6-1.4-.88 0-1.5.46-1.76 1.26l-1.52-.64C9.14 8.06 10.42 7 12.02 7c1.98 0 3.38 1.16 3.38 2.94 0 1.34-.7 2.08-2 2.9Z"
+                        />
+                    </svg>
+                </div>
+
+                <div class="skyjo-modal-title" id="confirm-newgame-title">Nouvelle partie</div>
+
+                <p class="skyjo-confirm-desc" id="confirm-newgame-desc">
+                    Tu es sûr de vouloir recommencer ?
+                    <span class="skyjo-confirm-sub">(Ça réinitialise les scores et l’historique.)</span>
+                </p>
+
+                <div class="skyjo-modal-actions skyjo-modal-actions-3">
+                    <button id="confirm-newgame-same" type="button" class="skyjo-btn skyjo-btn-primary">
+                        Mêmes joueurs
+                    </button>
+                    <button id="confirm-newgame-new" type="button" class="skyjo-btn skyjo-btn-danger">
+                        Nouveaux joueurs
+                    </button>
+                    <button id="confirm-newgame-cancel" type="button" class="skyjo-btn skyjo-btn-ghost">
+                        Annuler
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="details-modal" class="skyjo-overlay hidden" aria-hidden="true" inert>
+            <div class="skyjo-modal skyjo-modal-wide" role="dialog" aria-modal="true" aria-labelledby="details-title">
+                <div class="skyjo-modal-top">
+                    <div class="skyjo-modal-title" id="details-title">Détails de la partie</div>
+                    <button id="close-details-btn" type="button" class="skyjo-btn skyjo-btn-ghost">Fermer</button>
+                </div>
+
+                <div id="detailed-history" class="mt-4"></div>
+            </div>
+        </div>
+        <div id="skyjo-toast" class="skyjo-toast hidden" role="status" aria-live="polite">
+            <div class="skyjo-toast-inner">
+                <div id="skyjo-toast-title" class="skyjo-toast-title">Info</div>
+                <div id="skyjo-toast-msg" class="skyjo-toast-msg"></div>
+            </div>
+
+            <button id="skyjo-toast-close" type="button" class="skyjo-toast-close" aria-label="Fermer">✕</button>
+        </div>
+    </div>
+
+<script src="./js/skyjo.js" defer></script>
+<script src="./js/pwa.js" defer></script>
+</body>
+</html>
