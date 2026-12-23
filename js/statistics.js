@@ -34,9 +34,11 @@
             const row = el("div", undefined, "skyjo-chart-row");
             const label = el("span", labels[i]);
             const bar = el("span", undefined, "skyjo-chart-bar");
-            bar.style.width = Math.max(2, Math.abs(value) / max * 100) + "%";
+            bar.style.width = Math.abs(value) / max * 100 + "%";
+            bar.classList.toggle("is-negative", value < 0);
             bar.title = `${labels[i]} : ${value}`; bar.tabIndex = 0;
-            row.append(label, bar, el("strong", String(value))); list.append(row);
+            const track = el("span", undefined, "skyjo-chart-track"); track.append(bar);
+            row.append(label, track, el("strong", String(value))); list.append(row);
         });
         section.append(list); return section;
     }
@@ -57,7 +59,7 @@
         const leaders = [...people.values()];
         const maxWins = leaders.length ? Math.max(...leaders.map(p => p.wins + p.draws)) : 0;
         metric(cards, "Plus de victoires", maxWins ? leaders.filter(p => p.wins + p.draws === maxWins).map(p => p.name).join(", ") : "—");
-        container.append(cards);
+        container.append(el("h3", "Vue d’ensemble", "skyjo-dashboard-heading"), cards);
         const comparison = el("div");
         const selected = new Set(leaders.map(p => p.name));
         const choices = el("fieldset", undefined, "skyjo-comparison-players"); choices.append(el("legend", "Joueurs à comparer"));
@@ -74,7 +76,7 @@
             const values = selectedPlayers.map(p => criterion.value === "wins" ? p.wins + p.draws : criterion.value === "rate" ? Math.round((p.wins + p.draws) / p.played * 100) : criterion.value === "average" ? Number((p.total / p.played).toFixed(1)) : p.played);
             comparison.append(chart("Comparaison des joueurs", selectedPlayers.map(p => p.name), values));
         }
-        criterion.addEventListener("change", compare); container.append(choices, criterion, comparison); compare();
+        criterion.addEventListener("change", compare); container.append(el("h3", "Comparer les joueurs", "skyjo-dashboard-heading"), choices, criterion, comparison); compare();
         container.append(window.skyjoCharts.donut("Répartition des victoires", leaders.map(p => p.name), leaders.map(p => p.wins + p.draws)));
         const activity = new Map(); games.forEach(g => { const day = g.endedAt.slice(0, 10); activity.set(day, (activity.get(day) || 0) + 1); });
         const days = [...activity.keys()].sort(); container.append(chart("Activité par jour", days, days.map(d => activity.get(d))));
@@ -96,7 +98,7 @@
             played.forEach(g => { const score = g.ranking.find(q => norm(q.name) === selector.value).score; if (score === Math.min(...g.ranking.map(q => q.score))) { streak++; record = Math.max(record, streak); } else streak = 0; });
             metric(detail, "Série actuelle de victoires", streak); metric(detail, "Record de victoires consécutives", record);
         }
-        if (people.size) { container.append(el("h3", "Performances individuelles"), selector, detail, playerCharts); selector.addEventListener("change", update); update(); }
+        if (people.size) { container.append(el("h3", "Performances individuelles", "skyjo-dashboard-heading"), selector, detail, playerCharts); selector.addEventListener("change", update); update(); }
         else container.append(el("p", "Les statistiques apparaîtront après une partie terminée."));
         container.append(el("p", "Une victoire partagée est comptée comme une égalité et incluse dans le taux de victoire."));
     }

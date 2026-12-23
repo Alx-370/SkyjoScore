@@ -12,7 +12,7 @@
 
     <link rel="manifest" href="./manifest.json" />
     <link rel="icon" type="image/png" href="./assets/faviconSV2.png" />
-    <link rel="apple-touch-icon" href="./assets/icons/logoSkyjo-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/skyjo-app-180.png" />
 
     <link rel="preload" href="./assets/fonts/cinzel/Cinzel-Regular.woff2" as="font" type="font/woff2" crossorigin/>
 
@@ -32,6 +32,23 @@
 </head>
 
 <body>
+    <div id="skyjo-orientation-message" class="skyjo-orientation-message" role="status" aria-live="polite" tabindex="-1">
+        <div class="skyjo-orientation-card">
+            <svg class="skyjo-orientation-icon" viewBox="0 0 160 80" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                    <g opacity=".55">
+                        <rect x="8" y="26" width="49" height="28" rx="6" />
+                        <path d="M14 36v8" />
+                    </g>
+                    <path d="M67 40h25m-8-8 8 8-8 8" />
+                    <rect x="106" y="12" width="30" height="55" rx="6" />
+                    <path d="M117 18h8m-8 43h8" />
+                </g>
+            </svg>
+            <h1>Tournez votre appareil</h1>
+            <p>Skyjo Score s’utilise en mode portrait. Placez votre écran à la verticale pour continuer.</p>
+        </div>
+    </div>
     <div class="skyjo-bg">
         <div class="skyjo-grain" aria-hidden="true"></div>
 
@@ -204,6 +221,7 @@
         </div>
     </div>
 
+<script src="./js/orientation.js" defer></script>
 <script src="./js/skyjo.js" defer></script>
 <script src="./js/charts.js" defer></script>
 <script src="./js/statistics.js" defer></script>

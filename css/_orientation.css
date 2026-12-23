@@ -1,0 +1,31 @@
+.skyjo-orientation-message {
+    display: none;
+}
+
+@media (orientation: landscape) {
+    .skyjo-orientation-message {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        display: grid;
+        place-items: center;
+        overflow: auto;
+        padding: 20px;
+        color: var(--txt);
+        text-align: center;
+        background: radial-gradient(circle at 50% 0%, #14515a, #041316 75%);
+    }
+
+    .skyjo-orientation-card {
+        max-width: 440px;
+        padding: 20px 24px;
+        border: 1px solid var(--stroke);
+        border-radius: 22px;
+        background: var(--glass);
+        box-shadow: var(--shadow);
+    }
+
+    .skyjo-orientation-card h1 { margin: 8px 0; font-size: clamp(20px, 5vh, 28px); }
+    .skyjo-orientation-card p { margin: 0; line-height: 1.5; }
+    .skyjo-orientation-icon { width: 160px; max-width: 100%; height: 80px; color: var(--cyan); }
+}

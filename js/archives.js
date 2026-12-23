@@ -905,13 +905,15 @@
         const query = normalizeName(search);
 
         const cards = content.querySelectorAll(
-            ".skyjo-archive-card"
+            ".skyjo-archive-card[data-players]"
         );
 
         let visibleCount = 0;
 
         for (const card of cards) {
-            card.hidden = !card.dataset.players.includes(query);
+            const playerNames = card.dataset.players ?? "";
+
+            card.hidden = !playerNames.includes(query);
 
             if (!card.hidden) {
                 visibleCount++;
@@ -1105,9 +1107,12 @@
 
             bar.setAttribute("aria-hidden", "true");
 
+            const track = element("span", undefined, "skyjo-chart-track");
+            track.append(bar);
+
             row.append(
                 element("span", player.name),
-                bar,
+                track,
                 element("strong", player.score)
             );
 
@@ -1168,14 +1173,15 @@
             .join(", ");
 
         card.append(
-            element("h3", formatDate(game.endedAt))
+            element("h3", formatDate(game.endedAt), "skyjo-archive-date")
         );
 
         card.append(
             element(
                 "p",
                 `${game.players.length} joueurs · ` +
-                `${game.rounds.length} manche(s)`
+                `${game.rounds.length} manche(s)`,
+                "skyjo-archive-meta"
             )
         );
 
@@ -1195,7 +1201,7 @@
             .map(player => `${player.name} : ${player.score}`)
             .join(" · ");
 
-        card.append(element("p", scoreText));
+        card.append(element("p", scoreText, "skyjo-archive-scores"));
 
         card.append(
             renderRoundDetails(game),

@@ -1,7 +1,7 @@
 "use strict";
 
 const CACHE_PREFIX = `skyjo-score:${self.registration.scope}:`;
-const CACHE_NAME = CACHE_PREFIX + "v7";
+const CACHE_NAME = CACHE_PREFIX + "v14";
 const INDEX = new URL("./index.html", self.registration.scope).href;
 
 const ASSETS = [
@@ -10,6 +10,7 @@ const ASSETS = [
     "./manifest.json",
     "./css/skyjo.css",
     "./css/_base.css",
+    "./css/_orientation.css",
     "./css/_layout.css",
     "./css/_btn.css",
     "./css/_cards.css",
@@ -21,6 +22,7 @@ const ASSETS = [
     "./css/_toast.css",
     "./css/_archives.css",
     "./js/skyjo.js",
+    "./js/orientation.js",
     "./js/archives.js",
     "./js/statistics.js",
     "./js/charts.js",
@@ -28,6 +30,9 @@ const ASSETS = [
     "./assets/faviconSV2.png",
     "./assets/icons/logoSkyjo-192x192.png",
     "./assets/icons/logoSkyjo-512x512.png",
+    "./assets/icons/skyjo-app-180.png",
+    "./assets/icons/skyjo-app-192.png",
+    "./assets/icons/skyjo-app-512.png",
     "./assets/icons/logoSkyjo.jpg",
     "./assets/fonts/cinzel/Cinzel-Regular.woff2",
     "./assets/fonts/cinzel/Cinzel-SemiBold.woff2",
